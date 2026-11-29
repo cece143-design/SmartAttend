@@ -302,7 +302,7 @@ def record_attendance(record: dict):
         ):
             return {"error": "Attendance already recorded for this student on this date"}
 
-    new_id = len(attendance) + 1
+    new_id = max([item["id"] for item in attendance], default=0) + 1
 
     attendance.append({
         "id": new_id,
