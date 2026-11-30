@@ -1,0 +1,389 @@
+{
+  "info": {
+    "_postman_id": "4f8baed8-2a18-48c3-8085-6820fc897af7",
+    "name": "SmartAttend API Collection",
+    "description": "| Folder | Requests |\n| --- | --- |\n| Teacher Account | POST `/signup`, POST `/login`, POST `/forgot_password`, PUT `/reset_password` |\n| Student Management | POST `/add_student`, GET `/all_students`, GET `/student`, GET `/search_students`, PUT `/update_student`, DELETE `/delete_student` |\n| Attendance Management | POST `/record_attendance`, GET `/all_attendance`, PATCH `/update_attendance`, GET `/attendance_report` |",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "60473360",
+    "_collection_link": "https://go.postman.co/collection/60473360-4f8baed8-2a18-48c3-8085-6820fc897af7?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Teacher Account",
+      "item": [
+        {
+          "name": "Teacher login",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"Teacher1\",\n  \"password\": \"teacher123\",\n  \"secret_word\": \"Kigali\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://silver-xylophone-wv5q5g7prp9phpg-8000.app.github.dev/signup",
+              "protocol": "https",
+              "host": [
+                "silver-xylophone-wv5q5g7prp9phpg-8000",
+                "app",
+                "github",
+                "dev"
+              ],
+              "path": [
+                "signup"
+              ]
+            },
+            "description": "| Teacher Account |  |\n| --- | --- |\n| Student Management |  |\n| Attendance Management |  |"
+          },
+          "response": []
+        },
+        {
+          "name": "Reset Password",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"Teacher1\",\n  \"secret_word\": \"Kigali\",\n  \"new_password\": \"newpass123\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://silver-xylophone-wv5q5g7prp9phpg-8000.app.github.dev/reset_password",
+              "protocol": "https",
+              "host": [
+                "silver-xylophone-wv5q5g7prp9phpg-8000",
+                "app",
+                "github",
+                "dev"
+              ],
+              "path": [
+                "reset_password"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Forgot Password",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"Teacher1\",\n  \"secret_word\": \"Kigali\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://silver-xylophone-wv5q5g7prp9phpg-8000.app.github.dev/forgot_password",
+              "protocol": "https",
+              "host": [
+                "silver-xylophone-wv5q5g7prp9phpg-8000",
+                "app",
+                "github",
+                "dev"
+              ],
+              "path": [
+                "forgot_password"
+              ]
+            }
+          },
+          "response": []
+        }
+      ],
+      "description": "|  |  |\n| --- | --- |\n|  |  |"
+    },
+    {
+      "name": "Student Management",
+      "item": [
+        {
+          "name": "add student",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id\": 20,\n  \"name\": \"Alice\",\n  \"age\": 19,\n  \"class_name\": \"S6\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://silver-xylophone-wv5q5g7prp9phpg-8000.app.github.dev/add_student",
+              "protocol": "https",
+              "host": [
+                "silver-xylophone-wv5q5g7prp9phpg-8000",
+                "app",
+                "github",
+                "dev"
+              ],
+              "path": [
+                "add_student"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "view all students",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://silver-xylophone-wv5q5g7prp9phpg-8000.app.github.dev/all_students",
+              "protocol": "https",
+              "host": [
+                "silver-xylophone-wv5q5g7prp9phpg-8000",
+                "app",
+                "github",
+                "dev"
+              ],
+              "path": [
+                "all_students"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "get student",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://silver-xylophone-wv5q5g7prp9phpg-8000.app.github.dev/student?id=20",
+              "protocol": "https",
+              "host": [
+                "silver-xylophone-wv5q5g7prp9phpg-8000",
+                "app",
+                "github",
+                "dev"
+              ],
+              "path": [
+                "student"
+              ],
+              "query": [
+                {
+                  "key": "id",
+                  "value": "20"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "search student",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://silver-xylophone-wv5q5g7prp9phpg-8000.app.github.dev/search_students?name=Alice",
+              "protocol": "https",
+              "host": [
+                "silver-xylophone-wv5q5g7prp9phpg-8000",
+                "app",
+                "github",
+                "dev"
+              ],
+              "path": [
+                "search_students"
+              ],
+              "query": [
+                {
+                  "key": "name",
+                  "value": "Alice"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "update student'",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id\": 20,\n  \"name\": \"Alice Updated\",\n  \"age\": 20,\n  \"class_name\": \"S6\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://silver-xylophone-wv5q5g7prp9phpg-8000.app.github.dev/update_student",
+              "protocol": "https",
+              "host": [
+                "silver-xylophone-wv5q5g7prp9phpg-8000",
+                "app",
+                "github",
+                "dev"
+              ],
+              "path": [
+                "update_student"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "delete student",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "https://silver-xylophone-wv5q5g7prp9phpg-8000.app.github.dev/delete_student?id=20",
+              "protocol": "https",
+              "host": [
+                "silver-xylophone-wv5q5g7prp9phpg-8000",
+                "app",
+                "github",
+                "dev"
+              ],
+              "path": [
+                "delete_student"
+              ],
+              "query": [
+                {
+                  "key": "id",
+                  "value": "20"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Attendance Management",
+      "item": [
+        {
+          "name": "record attendance",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"student_id\": 20,\n  \"date\": \"2026-11-30\",\n  \"status\": \"Present\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://silver-xylophone-wv5q5g7prp9phpg-8000.app.github.dev/record_attendance",
+              "protocol": "https",
+              "host": [
+                "silver-xylophone-wv5q5g7prp9phpg-8000",
+                "app",
+                "github",
+                "dev"
+              ],
+              "path": [
+                "record_attendance"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "all attendance",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://silver-xylophone-wv5q5g7prp9phpg-8000.app.github.dev/all_attendance",
+              "protocol": "https",
+              "host": [
+                "silver-xylophone-wv5q5g7prp9phpg-8000",
+                "app",
+                "github",
+                "dev"
+              ],
+              "path": [
+                "all_attendance"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "update attendance",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id\": 1,\n  \"status\": \"Absent\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://silver-xylophone-wv5q5g7prp9phpg-8000.app.github.dev/update_attendance",
+              "protocol": "https",
+              "host": [
+                "silver-xylophone-wv5q5g7prp9phpg-8000",
+                "app",
+                "github",
+                "dev"
+              ],
+              "path": [
+                "update_attendance"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "attendance report",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://silver-xylophone-wv5q5g7prp9phpg-8000.app.github.dev/attendance_report?student_id=20",
+              "protocol": "https",
+              "host": [
+                "silver-xylophone-wv5q5g7prp9phpg-8000",
+                "app",
+                "github",
+                "dev"
+              ],
+              "path": [
+                "attendance_report"
+              ],
+              "query": [
+                {
+                  "key": "student_id",
+                  "value": "20"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}
